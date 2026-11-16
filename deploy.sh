@@ -13,11 +13,10 @@ cd "$SCRIPT_DIR" || { echo "❌ No se pudo entrar al directorio del script"; exi
 
 # Actualizar codigo (opcional si GitHub falla)
 echo "📥 Actualizando codigo desde origin/main..."
-git pull origin main || echo "⚠️  git pull fallo, se continua con los archivos locales"
+git pull --ff-only origin main
 
 # Reconstruir (un solo compose, sin overrides)
 echo "🔄 Reconstruyendo contenedor..."
-docker compose down --remove-orphans 2>/dev/null || true
 docker compose up -d --build --remove-orphans
 
 # Limpiar imagenes sin usar

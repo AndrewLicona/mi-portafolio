@@ -8,6 +8,8 @@ import { navLinks } from '../data/navLinks.js';
   id="mobile-menu-btn"
   class="md:hidden relative flex items-center justify-center w-10 h-10 rounded-lg bg-base-light hover:bg-base-dark transition-all z-60"
   aria-label="Abrir menú"
+  aria-expanded="false"
+  aria-controls="mobile-menu"
 >
   <Icon name="hamburger" class="open-icon w-6 h-6 text-text-base" />
   <Icon name="close" class="close-icon w-6 h-6 text-text-base" />
@@ -50,6 +52,8 @@ import { navLinks } from '../data/navLinks.js';
       mobileMenuBtn.classList.toggle('menu-is-open');
       mobileMenu.classList.toggle('hidden');
       const isMenuOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(isMenuOpen));
+      mobileMenuBtn.setAttribute('aria-label', isMenuOpen ? 'Cerrar menú' : 'Abrir menú');
       document.body.style.overflow = isMenuOpen ? 'hidden' : 'auto';
     });
 
@@ -57,6 +61,8 @@ import { navLinks } from '../data/navLinks.js';
       link.addEventListener('click', () => {
         mobileMenu.classList.add('hidden');
         mobileMenuBtn.classList.remove('menu-is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuBtn.setAttribute('aria-label', 'Abrir menú');
         document.body.style.overflow = 'auto';
       });
     });
@@ -65,6 +71,8 @@ import { navLinks } from '../data/navLinks.js';
       if (window.innerWidth >= 768) { 
         mobileMenu.classList.add('hidden');
         mobileMenuBtn.classList.remove('menu-is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuBtn.setAttribute('aria-label', 'Abrir menú');
         document.body.style.overflow = 'auto';
       }
     };

@@ -4,7 +4,7 @@ import { experiences } from "../data/experience";
 
 <section
   id="experiencia"
-  class="bg-gradient-mesh min-h-screen h-screen flex flex-col justify-center px-4 md:px-12 relative overflow-hidden snap-start"
+  class="bg-gradient-mesh min-h-screen h-auto flex flex-col justify-center px-4 md:px-12 py-20 relative overflow-visible snap-start"
 >
   <div class="max-w-7xl mx-auto w-full py-10">
     <div class="text-center mb-8">
@@ -45,7 +45,7 @@ import { experiences } from "../data/experience";
       <!-- Contenedor scrollable horizontal -->
       <div
         id="experience-carousel"
-        class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-6 px-4 scrollbar-hide items-stretch"
+        class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-4 pb-8 px-4 scrollbar-hide items-stretch"
       >
         {
           experiences.map((exp) => (
@@ -171,7 +171,7 @@ import { experiences } from "../data/experience";
 
   expDots.forEach((dot, index) => {
     dot.addEventListener("click", () => {
-      if (-expCarousel) return;
+      if (!expCarousel) return;
       expCarousel.scrollTo({ left: index * getExpScrollAmount(), behavior: "smooth" });
     });
   });
