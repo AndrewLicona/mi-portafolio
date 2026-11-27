@@ -14,44 +14,26 @@ import Icon from "./Icon.astro";
         Proyectos Destacados
       </h2>
       <p class="text-text-muted max-w-xl mx-auto text-sm md:text-base">
-        Desliza o usa las flechas para explorar mis desarrollos recientes
+        Explora mis proyectos y abre el código o la demo.
       </p>
     </div>
 
     <!-- Carrusel Container -->
     <div class="relative max-w-6xl mx-auto">
-      <!-- Botones de navegación (desktop) -->
-      <button
-        id="prev-btn"
-        class="hidden md:flex absolute -left-12 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-base-light/80 backdrop-blur-xl border border-white/20 items-center justify-center text-text-base hover:text-accent hover:border-accent shadow-2xl transition-all hover:scale-110"
-        aria-label="Proyecto anterior"
-      >
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-        </svg>
-      </button>
-
-      <button
-        id="next-btn"
-        class="hidden md:flex absolute -right-12 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-base-light/80 backdrop-blur-xl border border-white/20 items-center justify-center text-text-base hover:text-accent hover:border-accent shadow-2xl transition-all hover:scale-110"
-        aria-label="Proyecto siguiente"
-      >
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-        </svg>
-      </button>
-
       <!-- Carrusel -->
       <div
         id="projects-carousel"
-        class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-4 pb-8 px-4 scrollbar-hide items-stretch"
+        role="region" aria-label="Proyectos destacados" tabindex="0"
+        class="projects-window py-4 pb-7"
       >
         {
-          projects.map((project, index) => (
-            <article class="card flex-shrink-0 w-[85vw] md:w-[420px] snap-center flex flex-col justify-between p-0 overflow-hidden group">
+          <div class="projects-track">{[false, true].map((duplicate) => (
+            <div class:list={["projects-row", { "projects-copy": duplicate }]} aria-hidden={duplicate ? "true" : undefined}>
+            {projects.map((project, index) => (
+            <article id={duplicate ? undefined : project.id} class="card flex-shrink-0 w-[min(76vw,19rem)] snap-start flex flex-col justify-between p-0 overflow-hidden group">
               <div>
                 {/* Imagen con overlay */}
-                <div class="relative h-48 md:h-52 overflow-hidden bg-base-dark">
+                <div class="relative h-36 overflow-hidden bg-base-dark">
                   <Image
                     src={project.imageUrl}
                     alt={`Imagen del proyecto ${project.name}`}
@@ -85,7 +67,7 @@ import Icon from "./Icon.astro";
                 </div>
 
                 {/* Contenido */}
-                <div class="p-6">
+                <div class="p-4">
                   <p class="text-text-muted text-xs md:text-sm leading-relaxed mb-4 line-clamp-3">
                     {project.description}
                   </p>
@@ -102,14 +84,15 @@ import Icon from "./Icon.astro";
               </div>
 
               {/* Acciones */}
-              <div class="p-6 pt-0">
+              <div class="p-4 pt-0">
                 <div class="flex items-center gap-3 pt-4 border-t border-white/5">
                   {project.githubUrl && (
                     <a
                       href={project.githubUrl}
+                      tabindex={duplicate ? -1 : undefined}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-base-dark/60 text-text-base hover:bg-base-dark hover:text-accent transition-all text-xs font-semibold flex-1 border border-white/10"
+                      class="flex items-center justify-center gap-2 px-2 py-2 rounded-xl bg-base-dark/60 text-text-base hover:bg-base-dark hover:text-accent transition-all text-xs font-semibold flex-1 border border-white/10"
                     >
                       <Icon name="github" class="w-4 h-4" />
                       <span>Código</span>
@@ -118,9 +101,10 @@ import Icon from "./Icon.astro";
                   {project.demoUrl && (
                     <a
                       href={project.demoUrl}
+                      tabindex={duplicate ? -1 : undefined}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="demo-btn flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl transition-all text-xs font-semibold flex-1 shadow-md"
+                      class="demo-btn flex items-center justify-center gap-2 px-2 py-2 rounded-xl transition-all text-xs font-semibold flex-1 shadow-md"
                     >
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -131,27 +115,32 @@ import Icon from "./Icon.astro";
                 </div>
               </div>
             </article>
-          ))
-        }
+            ))}
+            </div>
+          ))}</div> }
       </div>
 
-      <!-- Indicadores de página -->
-      <div class="flex justify-center gap-2 mt-6">
-        {
-          projects.map((_, index) => (
-            <button
-              class="carousel-dot w-2.5 h-2.5 rounded-full bg-text-muted/30 hover:bg-accent/60 transition-all"
-              data-index={index}
-              aria-label={`Ir al proyecto ${index + 1}`}
-            />
-          ))
-        }
-      </div>
     </div>
   </div>
 </section>
 
 <style>
+  .projects-window { overflow-x: auto; }
+  .projects-track { display: flex; width: max-content; animation: project-loop 52s linear infinite; }
+  .projects-row { display: flex; gap: 1rem; padding-inline-end: 1rem; }
+  .projects-window:has(:focus-visible), .projects-window:has(article:target) { overflow-x: auto; }
+  .projects-window:has(:focus-visible) .projects-track, .projects-window:has(article:target) .projects-track { animation: none; }
+  .projects-window:has(:focus-visible) .projects-copy, .projects-window:has(article:target) .projects-copy { display: none; }
+  @keyframes project-loop { to { transform: translateX(-50%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .projects-window { overflow-x: auto; }
+    .projects-track { animation: none; }
+    .projects-copy { display: none; }
+  }
+  #projects-carousel { scrollbar-width: none; }
+  #projects-carousel::-webkit-scrollbar { display: none; }
+
   .demo-btn {
     background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color) 70%, black));
     color: #ffffff !important;
@@ -167,66 +156,17 @@ import Icon from "./Icon.astro";
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-
-  .carousel-dot.active {
-    background-color: var(--accent-color);
-    width: 2rem;
-  }
 </style>
 
 <script>
-  const carousel = document.getElementById("projects-carousel");
-  const prevBtn = document.getElementById("prev-btn");
-  const nextBtn = document.getElementById("next-btn");
-  const dots = document.querySelectorAll(".carousel-dot");
+  const gallery = document.getElementById("projects-carousel");
 
-  function getScrollAmount() {
-    const card = carousel?.querySelector(".card") as HTMLElement;
-    return card ? card.offsetWidth + 24 : 420;
-  }
+  gallery?.addEventListener("wheel", (event) => {
+    if (event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
 
-  function updateDots() {
-    if (!carousel) return;
-    const scrollLeft = carousel.scrollLeft;
-    const scrollAmount = getScrollAmount();
-    const activeIndex = Math.round(scrollLeft / scrollAmount);
-
-    dots.forEach((dot, index) => {
-      dot.classList.toggle("active", index === activeIndex);
-    });
-  }
-
-  function scrollToIndex(index: number) {
-    if (!carousel) return;
-    const scrollAmount = getScrollAmount();
-    carousel.scrollTo({ left: index * scrollAmount, behavior: "smooth" });
-  }
-
-  prevBtn?.addEventListener("click", () => {
-    if (!carousel) return;
-    carousel.scrollBy({ left: -getScrollAmount(), behavior: "smooth" });
-  });
-
-  nextBtn?.addEventListener("click", () => {
-    if (!carousel) return;
-    carousel.scrollBy({ left: getScrollAmount(), behavior: "smooth" });
-  });
-
-  dots.forEach((dot, index) => {
-    dot.addEventListener("click", () => {
-      scrollToIndex(index);
-    });
-  });
-
-  carousel?.addEventListener("scroll", updateDots);
-  updateDots();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? gallery.clientWidth : 1;
+    const previous = gallery.scrollLeft;
+    gallery.scrollLeft += event.deltaY * unit;
+    if (gallery.scrollLeft !== previous) event.preventDefault();
+  }, { passive: false });
 </script>

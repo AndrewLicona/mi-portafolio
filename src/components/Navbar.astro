@@ -7,14 +7,14 @@ import { navLinks } from '../data/navLinks.js';
 
 <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="main-header">
   <div class="max-w-7xl mx-auto px-4 md:px-6 py-4">
-    <nav class="flex items-center justify-between px-4 md:px-6 py-3 rounded-2xl bg-base-light/80 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/20">
+    <nav class="flex items-center justify-between gap-2 px-3 md:px-6 py-3 rounded-2xl bg-base-light/80 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/20">
       <!-- Logo / Nombre limpio -->
       <a href="#inicio" class="text-base md:text-lg font-extrabold text-text-strong tracking-tight hover-accent transition-colors">
         Andrew <span class="text-accent">Licona</span>
       </a>
 
       <!-- Navegación Desktop -->
-      <ul class="hidden md:flex items-center gap-1 text-sm font-medium">
+      <ul class="hidden xl:flex items-center gap-1 text-sm font-medium">
         {navLinks.map(link => (
           <li>
             <a

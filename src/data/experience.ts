@@ -14,7 +14,7 @@ export const experiences: Experience[] = [
     id: 'exp-1',
     role: 'Estudios de Ingeniería en Sistemas',
     company: 'Universidad / Formación Académica',
-    period: '2021 - 2024',
+    period: '2021 - 2026',
     description: 'Adquisición de bases sólidas en ingeniería de software, estructuras de datos, algoritmos y arquitectura de sistemas.',
     highlights: [
       'Enfoque en patrones de diseño y buenas prácticas de programación.',

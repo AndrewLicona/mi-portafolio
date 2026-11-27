@@ -1,5 +1,7 @@
 ---
 import { certifications } from "../data/certifications";
+
+const hasMultiple = certifications.length > 1;
 ---
 
 <section
@@ -16,36 +18,11 @@ import { certifications } from "../data/certifications";
       </p>
     </div>
 
-    <!-- Carrusel Horizontal Container -->
-    <div class="relative max-w-6xl mx-auto">
-      <!-- Botones de navegación horizontal -->
-      <button
-        id="cert-prev"
-        class="hidden md:flex absolute -left-12 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-base-light/80 backdrop-blur-xl border border-white/20 items-center justify-center text-text-base hover:text-accent hover:border-accent shadow-2xl transition-all hover:scale-110"
-        aria-label="Anterior certificación"
-      >
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-        </svg>
-      </button>
-
-      <button
-        id="cert-next"
-        class="hidden md:flex absolute -right-12 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-base-light/80 backdrop-blur-xl border border-white/20 items-center justify-center text-text-base hover:text-accent hover:border-accent shadow-2xl transition-all hover:scale-110"
-        aria-label="Siguiente certificación"
-      >
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-        </svg>
-      </button>
-
-      <!-- Carrusel scrollable -->
-      <div
-        id="certifications-carousel"
-        class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-4 pb-8 px-4 scrollbar-hide items-stretch"
-      >
-        {
-          certifications.map((cert) => {
+    <div class="cert-window mx-auto max-w-6xl p-4">
+      <div class:list={["cert-track", { "cert-loop": hasMultiple }]}>
+        {(hasMultiple ? [0, 1, 2, 3] : [0]).map((copy) => (
+          <div class:list={["cert-row", { "cert-copy": copy > 0 }]} aria-hidden={copy > 0 ? "true" : undefined}>
+          {          certifications.map((cert) => {
             const imgSrc = cert.badgeImageUrl || '';
 
             return (
@@ -58,7 +35,7 @@ import { certifications } from "../data/certifications";
                 data-url={cert.url}
                 data-img={imgSrc}
                 role="button"
-                tabindex="0"
+                tabindex={copy > 0 ? -1 : 0}
                 aria-label={`Ver detalles de ${cert.name}`}
               >
                 <!-- La imagen del certificado ocupa todo el espacio de la card 16:9 -->
@@ -83,21 +60,9 @@ import { certifications } from "../data/certifications";
                 </div>
               </article>
             );
-          })
-        }
-      </div>
-
-      <!-- Indicadores de puntos -->
-      <div class="flex justify-center gap-2 mt-4">
-        {
-          certifications.map((_, index) => (
-            <button
-              class="cert-dot w-2.5 h-2.5 rounded-full bg-text-muted/30 hover:bg-accent/60 transition-all"
-              data-index={index}
-              aria-label={`Ir a certificación ${index + 1}`}
-            />
-          ))
-        }
+          })}
+          </div>
+        ))}
       </div>
     </div>
   </div>
@@ -139,27 +104,23 @@ import { certifications } from "../data/certifications";
     box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4), 0 0 25px -10px var(--accent-color);
   }
 
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-
-  .cert-dot.active {
-    background-color: var(--accent-color);
-    width: 2rem;
+  .cert-window { overflow: hidden; }
+  .cert-track, .cert-row { display: flex; justify-content: center; }
+  .cert-loop { width: max-content; animation: cert-loop 38s linear infinite; }
+  .cert-loop .cert-row { gap: 1.5rem; padding-inline-end: 1.5rem; }
+  .cert-card { width: min(72vw, 26.25rem); }
+  .cert-window:focus-within { overflow-x: auto; }
+  .cert-window:focus-within .cert-loop { animation: none; }
+  .cert-window:focus-within .cert-copy { display: none; }
+  @keyframes cert-loop { to { transform: translateX(-25%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .cert-window { overflow-x: auto; }
+    .cert-loop { animation: none; }
+    .cert-copy { display: none; }
   }
 </style>
 
 <script>
-  const carousel = document.getElementById("certifications-carousel");
-  const prevBtn = document.getElementById("cert-prev");
-  const nextBtn = document.getElementById("cert-next");
-  const certDots = document.querySelectorAll(".cert-dot");
-
   const modal = document.getElementById("cert-modal");
   const modalContent = document.getElementById("cert-modal-content");
   const closeModal = document.getElementById("close-modal");
@@ -230,39 +191,4 @@ import { certifications } from "../data/certifications";
     if (event.key === "Escape" && modal && !modal.classList.contains("hidden")) hideModal();
   });
 
-  function getCardWidth() {
-    const card = carousel?.querySelector(".cert-card") as HTMLElement;
-    return card ? card.offsetWidth + 24 : 400;
-  }
-
-  function updateCertDots() {
-    if (!carousel) return;
-    const scrollLeft = carousel.scrollLeft;
-    const cardWidth = getCardWidth();
-    const activeIndex = Math.round(scrollLeft / cardWidth);
-
-    certDots.forEach((dot, index) => {
-      dot.classList.toggle("active", index === activeIndex);
-    });
-  }
-
-  prevBtn?.addEventListener("click", () => {
-    if (!carousel) return;
-    carousel.scrollBy({ left: -getCardWidth(), behavior: "smooth" });
-  });
-
-  nextBtn?.addEventListener("click", () => {
-    if (!carousel) return;
-    carousel.scrollBy({ left: getCardWidth(), behavior: "smooth" });
-  });
-
-  certDots.forEach((dot, index) => {
-    dot.addEventListener("click", () => {
-      if (!carousel) return;
-      carousel.scrollTo({ left: index * getCardWidth(), behavior: "smooth" });
-    });
-  });
-
-  carousel?.addEventListener("scroll", updateCertDots);
-  updateCertDots();
 </script>

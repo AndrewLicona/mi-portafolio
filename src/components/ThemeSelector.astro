@@ -6,7 +6,7 @@ import Icon from "./Icon.astro";
   <!-- Botón principal -->
   <button 
     id="theme-dropdown-btn"
-    class="flex items-center gap-2 px-4 py-2 rounded-lg bg-base-light hover:bg-base-dark transition-all text-text-base"
+    class="flex items-center gap-1 px-2 py-2 sm:gap-2 sm:px-4 rounded-lg bg-base-light hover:bg-base-dark transition-all text-text-base"
     aria-label="Seleccionar tema"
     onclick="document.getElementById('theme-dropdown').classList.toggle('hidden')"
   >
@@ -20,7 +20,7 @@ import Icon from "./Icon.astro";
   <!-- Dropdown -->
   <div 
     id="theme-dropdown"
-    class="hidden absolute right-0 mt-2 w-64 border border-base-dark rounded-lg shadow-xl p-4 z-50"
+    class="hidden absolute right-0 mt-2 w-64 max-w-[calc(100vw-5rem)] border border-base-dark rounded-lg shadow-xl p-4 z-50"
     style="background-color: var(--color-base-light);"
   >
     <!-- Dark/Light Mode Toggle -->

@@ -14,7 +14,7 @@ import profileImg from "../assets/fp1.png";
         Sobre mí
       </h2>
       <p class="text-text-muted max-w-lg mx-auto text-xs md:text-sm">
-        Conoce un poco más sobre mi trayectoria, pasión y enfoque profesional
+        Desarrollo de producto, IA aplicada e infraestructura de producción
       </p>
     </div>
 
@@ -40,19 +40,19 @@ import profileImg from "../assets/fp1.png";
       <!-- Columna del texto -->
       <div class="md:col-span-8 space-y-3 md:space-y-4 text-left">
         <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-text-strong">
-          Ingeniero de Software & Administrador de Infraestructura
+          Full-Stack &amp; AI Engineer &amp; Especialista en Infraestructura
         </h3>
         <p class="text-text-base text-xs sm:text-sm md:text-base leading-relaxed">
-          Soy <span class="font-semibold text-accent">Andrew Licona</span>, un apasionado por la tecnología con experiencia en desarrollo full-stack, automatización y despliegue de servicios en servidores caseros utilizando contenedores y redes seguras.
+          Soy <span class="font-semibold text-accent">Andrew Licona</span>, ingeniero de software especializado en construir aplicaciones web escalables e integrar modelos de inteligencia artificial en flujos reales de negocio. Combino desarrollo full-stack moderno (TypeScript, Next.js, NestJS, Python) con infraestructura propia contenerizada y redes Zero Trust.
         </p>
-        <p class="text-text-muted text-xs sm:text-sm md:text-base leading-relaxed hidden sm:block">
-          Me enfoca crear herramientas eficientes, escalables y con un diseño impecable. Creo firmemente que la combinación de un buen código backend con interfaces modernas es la clave para experiencias digitales memorables.
+        <p class="text-text-muted text-sm md:text-base leading-relaxed">
+          Diseño sistemas de IA para producción con salidas estructuradas, búsqueda vectorial híbrida, control de costos y latencia, y despliegues automatizados para resolver problemas operativos en empresas.
         </p>
 
         <div class="flex flex-wrap gap-2 pt-1">
-          <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-accent/10 text-accent border border-accent/20">Clean Code</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-accent/10 text-accent border border-accent/20">DevOps & Homelab</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-accent/10 text-accent border border-accent/20">Full-Stack Web</span>
+          {["AI Engineering & RAG", "Full-Stack TypeScript & Python", "DevOps & Self-Hosted Cloud", "Clean Architecture"].map((label) => (
+            <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-accent/10 text-text-base border border-accent/20">{label}</span>
+          ))}
         </div>
       </div>
     </div>

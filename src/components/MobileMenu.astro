@@ -6,7 +6,7 @@ import { navLinks } from '../data/navLinks.js';
 <!-- Botón hamburguesa -->
 <button 
   id="mobile-menu-btn"
-  class="md:hidden relative flex items-center justify-center w-10 h-10 rounded-lg bg-base-light hover:bg-base-dark transition-all z-60"
+  class="xl:hidden relative flex items-center justify-center w-10 h-10 rounded-lg bg-base-light hover:bg-base-dark transition-all z-60"
   aria-label="Abrir menú"
   aria-expanded="false"
   aria-controls="mobile-menu"
@@ -18,10 +18,10 @@ import { navLinks } from '../data/navLinks.js';
 <!-- Menú móvil (overlay) -->
 <div 
   id="mobile-menu"
-  class="fixed inset-0 h-screen hidden z-50"
-  style="background-color: #0a0f1a;"
+  class="fixed inset-0 h-dvh overflow-y-auto hidden z-50 xl:hidden"
+  style="background-color: var(--color-base);"
 >
-  <div class="pt-24 flex flex-col items-center gap-8 px-6">
+  <div class="pt-24 pb-8 flex flex-col items-center gap-5 px-6">
     <nav class="flex flex-col items-center gap-8">
       {navLinks.map(link => (
         <a 
@@ -68,7 +68,7 @@ import { navLinks } from '../data/navLinks.js';
     });
 
     const handleResize = () => {
-      if (window.innerWidth >= 768) { 
+      if (window.innerWidth >= 1280) {
         mobileMenu.classList.add('hidden');
         mobileMenuBtn.classList.remove('menu-is-open');
         mobileMenuBtn.setAttribute('aria-expanded', 'false');

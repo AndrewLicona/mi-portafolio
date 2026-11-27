@@ -5,9 +5,9 @@ import Icon from "./Icon.astro";
 
 <footer id="contacto" class="bg-base-dark min-h-screen h-auto flex flex-col justify-center bg-gradient-radial relative overflow-visible snap-start px-4 py-20">
   <div class="max-w-4xl mx-auto w-full py-8 text-center">
-    <h2 class="text-3xl md:text-5xl font-extrabold mb-3 text-accent tracking-tight">¿Colaboramos? Escríbeme</h2>
+    <h2 class="text-3xl md:text-5xl font-extrabold mb-3 text-accent tracking-tight">Hablemos de tu próximo proyecto</h2>
     <p class="text-sm md:text-base text-text-muted max-w-xl mx-auto mb-8">
-      Disponible para oportunidades de trabajo y proyectos freelance. Rellena el formulario y me pondré en contacto contigo.
+      Si estás formando un equipo de ingeniería o quieres llevar una aplicación web o un sistema de IA a producción, cuéntame qué necesitas y en qué etapa está el proyecto.
     </p>
 
     <!-- Formulario de Contacto -->
@@ -24,7 +24,7 @@ import Icon from "./Icon.astro";
 
       <div class="mb-6">
         <label for="message" class="block text-text-base text-sm font-semibold mb-1.5">Mensaje</label>
-        <textarea id="message" name="message" rows="3" required class="w-full px-4 py-2.5 rounded-xl bg-base-dark/60 border border-white/10 text-text-strong focus:ring-2 focus:ring-accent focus:outline-none transition-all text-sm resize-none"></textarea>
+        <textarea id="message" name="message" rows="3" required placeholder="Cuéntame sobre el proyecto o la oportunidad" class="w-full px-4 py-2.5 rounded-xl bg-base-dark/60 border border-white/10 text-text-strong focus:ring-2 focus:ring-accent focus:outline-none transition-all text-sm resize-y"></textarea>
       </div>
 
       <div class="text-center">
@@ -34,6 +34,7 @@ import Icon from "./Icon.astro";
 
     <div class="border-t border-white/5 pt-6 mt-8 text-xs text-text-muted">
       <p>{new Date().getFullYear()} Portafolio de Andrew Licona. Todos los derechos reservados.</p>
+      <a href="#inicio" class="mt-4 inline-block rounded-md px-3 py-2 font-semibold hover:underline">Volver al inicio ↑</a>
     </div>
   </div>
 </footer>

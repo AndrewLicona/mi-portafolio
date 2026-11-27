@@ -42,13 +42,13 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: y proximity;
 }
 
 body {
   background-color: var(--color-base);
   color: var(--color-text-base);
-  font-family: "Inter", "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "DM Sans", system-ui, sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
   line-height: 1.6;
   margin: 0;
@@ -58,7 +58,7 @@ body {
 
 section {
   scroll-snap-align: start;
-  scroll-snap-stop: always;
+  scroll-margin-top: 0;
   min-height: 100vh;
   min-height: 100svh;
   height: auto;
@@ -69,6 +69,7 @@ section {
 }
 
 h1, h2, h3, h4, h5, h6 {
+  font-family: "Pixelify Sans", "DM Sans", system-ui, sans-serif;
   color: var(--color-text-strong);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -186,4 +187,10 @@ a {
 }
 ::-webkit-scrollbar-thumb:hover {
   background-color: var(--accent-color);
+}
+
+article[id] { scroll-margin-top: 6rem; }
+
+@media (max-width: 767px), (max-height: 600px) {
+  html { scroll-snap-type: none; }
 }
