@@ -88,13 +88,20 @@ const hasMultiple = certifications.length > 1;
     </div>
 
     <div class="flex gap-3">
-      <button id="modal-close-btn" class="btn btn-outline flex-1">Cerrar</button>
-      <a id="modal-link" href="" target="_blank" rel="noopener noreferrer" class="btn btn-primary flex-1 shadow-lg">Ver Credencial Oficial</a>
+      <button id="modal-close-btn" class="btn btn-outline cert-action">Cerrar</button>
+      <a id="modal-link" href="" target="_blank" rel="noopener noreferrer" class="btn btn-primary cert-action shadow-lg">Ver credencial</a>
     </div>
   </div>
 </div>
 
 <style>
+  .cert-action {
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+
   .cert-card {
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
