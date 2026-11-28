@@ -1,81 +1,64 @@
----
+﻿---
 import Icon from "./Icon.astro";
-import { navLinks } from '../data/navLinks.js';
+import { navLinks } from "../data/navLinks.js";
 ---
 
-<!-- Botón hamburguesa -->
-<button 
-  id="mobile-menu-btn"
-  class="xl:hidden relative flex items-center justify-center w-10 h-10 rounded-lg bg-base-light hover:bg-base-dark transition-all z-60"
-  aria-label="Abrir menú"
-  aria-expanded="false"
-  aria-controls="mobile-menu"
->
-  <Icon name="hamburger" class="open-icon w-6 h-6 text-text-base" />
-  <Icon name="close" class="close-icon w-6 h-6 text-text-base" />
+<button type="button" id="mobile-menu-btn" class="grid size-11 place-items-center rounded-lg bg-base-light xl:hidden" aria-label="Abrir menú" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu">
+  <Icon name="hamburger" class="size-6 text-text-base" />
 </button>
 
-<!-- Menú móvil (overlay) -->
-<div 
-  id="mobile-menu"
-  class="fixed inset-0 h-dvh overflow-y-auto hidden z-50 xl:hidden"
-  style="background-color: var(--color-base);"
->
-  <div class="pt-24 pb-8 flex flex-col items-center gap-5 px-6">
-    <nav class="flex flex-col items-center gap-8">
-      {navLinks.map(link => (
-        <a 
-          href={link.href} 
-          class="mobile-menu-link text-2xl font-semibold text-text-base hover-accent transition-colors"
-        >
-          {link.text}
-        </a>
+<dialog id="mobile-menu" aria-label="Menú principal">
+  <div class="menu-content relative flex min-h-full flex-col items-center justify-center px-6 py-20">
+    <button type="button" id="mobile-menu-close" autofocus aria-label="Cerrar menú" class="menu-close absolute grid size-11 place-items-center rounded-lg bg-base-light">
+      <Icon name="close" class="size-6 text-text-base" />
+    </button>
+    <nav aria-label="Navegación móvil" class="flex flex-col items-center gap-2 text-center">
+      {navLinks.map((link) => (
+        <a href={link.href} class="rounded-lg px-4 py-2 text-xl font-semibold text-text-base hover:text-accent sm:text-2xl">{link.text}</a>
       ))}
     </nav>
-    <div class="text-text-muted text-sm">Toca cualquier enlace para navegar</div>
   </div>
-</div>
+</dialog>
 
 <style>
-  #mobile-menu-btn .close-icon { display: none; }
-  #mobile-menu-btn.menu-is-open .open-icon { display: none; }
-  #mobile-menu-btn.menu-is-open .close-icon { display: block; }
+  #mobile-menu {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--color-base);
+    color: var(--color-text-base);
+  }
+  .menu-content { min-height: 100dvh; }
+  .menu-close {
+    top: max(1rem, env(safe-area-inset-top));
+    right: max(1rem, env(safe-area-inset-right));
+  }
+  :global(html:has(#mobile-menu[open])) { overflow: hidden; }
 </style>
 
 <script>
-  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+  const trigger = document.querySelector<HTMLButtonElement>("#mobile-menu-btn");
+  const menu = document.querySelector<HTMLDialogElement>("#mobile-menu");
 
-  if (mobileMenuBtn && mobileMenu) {
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenuBtn.classList.toggle('menu-is-open');
-      mobileMenu.classList.toggle('hidden');
-      const isMenuOpen = !mobileMenu.classList.contains('hidden');
-      mobileMenuBtn.setAttribute('aria-expanded', String(isMenuOpen));
-      mobileMenuBtn.setAttribute('aria-label', isMenuOpen ? 'Cerrar menú' : 'Abrir menú');
-      document.body.style.overflow = isMenuOpen ? 'hidden' : 'auto';
+  if (trigger && menu) {
+    trigger.addEventListener("click", () => {
+      menu.showModal();
+      trigger.setAttribute("aria-expanded", "true");
     });
-
-    mobileMenuLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        mobileMenuBtn.classList.remove('menu-is-open');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        mobileMenuBtn.setAttribute('aria-label', 'Abrir menú');
-        document.body.style.overflow = 'auto';
-      });
+    menu.querySelector("#mobile-menu-close")?.addEventListener("click", () => menu.close());
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => menu.close());
     });
-
-    const handleResize = () => {
-      if (window.innerWidth >= 1280) {
-        mobileMenu.classList.add('hidden');
-        mobileMenuBtn.classList.remove('menu-is-open');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        mobileMenuBtn.setAttribute('aria-label', 'Abrir menú');
-        document.body.style.overflow = 'auto';
-      }
-    };
-    window.addEventListener('resize', handleResize);
+    menu.addEventListener("close", () => trigger.setAttribute("aria-expanded", "false"));
+    const desktop = window.matchMedia("(min-width: 80rem)");
+    desktop.addEventListener("change", ({ matches }) => {
+      if (matches && menu.open) menu.close();
+    });
   }
 </script>

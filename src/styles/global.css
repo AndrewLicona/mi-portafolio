@@ -191,6 +191,15 @@ a {
 
 article[id] { scroll-margin-top: 6rem; }
 
-@media (max-width: 767px), (max-height: 600px) {
+@media (max-width: 767px) {
+  html { scroll-snap-type: y mandatory; }
+  section[id], footer#contacto {
+    min-height: 100svh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   html { scroll-snap-type: none; }
 }

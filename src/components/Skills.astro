@@ -55,7 +55,9 @@ const tools = [...new Set(skills.flatMap((area) => area.skills).filter((skill) =
     animation: skill-loop 64s linear infinite;
   }
   .skills-row { display: flex; gap: 1rem; padding-right: 1rem; }
-  .skills-window:hover .skills-track { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) {
+    .skills-window:hover .skills-track { animation-play-state: paused; }
+  }
   @keyframes skill-loop {
     to { transform: translateX(-50%); }
   }
