@@ -27,7 +27,7 @@ const hasMultiple = certifications.length > 1;
 
             return (
               <article
-                class="cert-card flex-shrink-0 w-[85vw] md:w-[420px] aspect-[16/9] snap-center card group relative overflow-hidden rounded-2xl bg-base-light/80 backdrop-blur-xl border border-white/10 hover:border-accent/50 transition-all duration-500 shadow-2xl cursor-pointer p-0 flex items-center justify-center"
+                class="cert-card flex-shrink-0 w-[85vw] md:w-[420px] aspect-[16/9] snap-center card group relative overflow-hidden rounded-2xl bg-base-light border border-white/10 hover:border-accent/50 transition-all duration-500 shadow-2xl cursor-pointer p-0 flex items-center justify-center"
                 data-title={cert.name}
                 data-issuer={cert.issuer}
                 data-date={new Date(`${cert.date}T12:00:00`).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}

@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+/* Colores del sitio como utilidades de Tailwind 4 (bg-base-light, text-accent/80...).
+   "base" se declara solo para fondos y anillos: como color general chocaría con
+   el tamaño de texto `text-base`. */
+@theme inline reference {
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --color-accent: var(--accent-color);
+  --color-base-light: var(--color-base-light);
+  --color-base-dark: var(--color-base-dark);
+  --color-text-base: var(--color-text-base);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-strong: var(--color-text-strong);
+  --background-color-base: var(--color-base);
+  --ring-color-base: var(--color-base);
+}
+
 :root {
   --color-base: #0a0f1a;
   --color-base-light: #161e2e;
@@ -40,45 +55,52 @@
 .theme-green { --accent-color: var(--color-accent-green); }
 .theme-silver { --accent-color: var(--color-accent-silver); }
 
-html {
-  scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
-}
+/* En capas, para que las utilidades de Tailwind puedan sobrescribir estos estilos */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+  }
 
-body {
-  background-color: var(--color-base);
-  color: var(--color-text-base);
-  font-family: "DM Sans", system-ui, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  line-height: 1.6;
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
-}
+  body {
+    background-color: var(--color-base);
+    color: var(--color-text-base);
+    font-family: "DM Sans", system-ui, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
 
-section {
-  scroll-snap-align: start;
-  scroll-margin-top: 0;
-  min-height: 100vh;
-  min-height: 100svh;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-}
+  /* Cada sección ocupa la pantalla completa y el scroll se detiene en ella */
+  section[id], footer[id] {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: "Pixelify Sans", "DM Sans", system-ui, sans-serif;
-  color: var(--color-text-strong);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  margin: 0;
-}
+  h1, h2, h3, h4 {
+    color: var(--color-text-strong);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
 
-a {
-  color: var(--accent-color);
-  text-decoration: none;
+  /* La fuente pixelada solo en títulos grandes: en tamaños pequeños cuesta leerla */
+  h1, h2 { font-family: "Pixelify Sans", "DM Sans", system-ui, sans-serif; }
+
+  a {
+    color: var(--accent-color);
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+  }
 }
 
 /* Gradients con animación sutil */
@@ -91,21 +113,14 @@ a {
     radial-gradient(at 0% 0%, color-mix(in srgb, var(--accent-color) 12%, transparent) 0%, transparent 50%),
     radial-gradient(at 100% 100%, color-mix(in srgb, var(--accent-color) 10%, transparent) 0%, transparent 50%),
     var(--color-base);
-  background-size: 200% 200%;
-  animation: gradientShift 15s ease infinite;
-}
-
-@keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
 }
 
 .bg-gradient-radial {
   background: radial-gradient(circle at center, color-mix(in srgb, var(--accent-color) 10%, var(--color-base)) 0%, var(--color-base-dark) 100%);
 }
 
-/* Cards con animación premium */
+/* Cards y botones */
+@layer components {
 .card {
   background-color: var(--color-base-light);
   border-radius: 1.25rem;
@@ -118,8 +133,10 @@ a {
 
 .card:hover {
   transform: translateY(-8px) scale(1.01);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 30px color-mix(in srgb, var(--accent-color) 0.25, transparent);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 30px color-mix(in srgb, var(--accent-color) 25%, transparent);
   border-color: color-mix(in srgb, var(--accent-color) 60%, transparent);
+}
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -133,6 +150,7 @@ a {
   }
 }
 
+@layer components {
 .btn {
   display: inline-flex;
   align-items: center;
@@ -168,12 +186,10 @@ a {
   border-color: var(--accent-color);
   color: var(--accent-color);
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px color-mix(in srgb, var(--accent-color) 0.15, transparent);
+  box-shadow: 0 8px 25px color-mix(in srgb, var(--accent-color) 15%, transparent);
 }
 
-.text-accent { color: var(--accent-color); }
-.bg-accent { background-color: var(--accent-color); }
-.border-accent { border-color: var(--accent-color); }
+}
 
 ::-webkit-scrollbar {
   width: 8px;
@@ -189,17 +205,13 @@ a {
   background-color: var(--accent-color);
 }
 
-article[id] { scroll-margin-top: 6rem; }
-
-@media (max-width: 767px) {
-  html { scroll-snap-type: y mandatory; }
-  section[id], footer#contacto {
-    min-height: 100svh;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-snap-type: none; }
+/* Los carruseles se detienen fuera de pantalla y mientras se desliza el dedo:
+   animar sin parar le quita fluidez e impulso al scroll en móvil */
+section:not([data-active]) :is(.skills-track, .cert-loop, .timeline-track),
+html[data-touching] :is(.skills-track, .cert-loop, .timeline-track) {
+  animation-play-state: paused !important;
 }

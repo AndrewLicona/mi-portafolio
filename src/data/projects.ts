@@ -1,63 +1,107 @@
-// Importar imágenes
-import pageServerImg from '../assets/page_server.png';
-import dashboardYoutubeImg from '../assets/Dashboard.png';
-// Placeholder: renombra tus capturas como estos nombres y colócalas en src/assets/
-import tiendaVirtualImg from '../assets/Shopylink.png';
-import controlGastosImg from '../assets/Niddoflow.png';
-
 import type { ImageMetadata } from 'astro';
+import serverImg from '../assets/server-page.png';
+import youtubeImg from '../assets/Dashboard.png';
+import shopylinkImg from '../assets/Shopylink.png';
+import niddoflowImg from '../assets/Niddoflow.png';
 
 interface Project {
   id: string;
   name: string;
+  /** Qué es, en una frase corta */
+  tagline: string;
+  /** Qué hace y para quién */
   description: string;
+  highlights: { title: string; text: string }[];
   technologies: string[];
-  imageUrl: ImageMetadata;
+  image: ImageMetadata;
+  imageAlt: string;
+  /**
+   * Video opcional en 16:9: nombre del archivo en public/videos/, sin extensión.
+   * Necesita <nombre>.mp4 y su portada <nombre>.webp. Si existe, reemplaza a la
+   * captura y se reproduce solo al ver la sección.
+   */
+  video?: string;
+  /** Color propio de la sección */
+  tint: string;
   githubUrl: string | null;
+  /** null = sin demo pública: no se muestra el botón */
   demoUrl: string | null;
-  status?: 'production' | 'development' | 'archived';
 }
 
 export const projects: Project[] = [
   {
-    id: 'proj-1',
-    name: "Servidor Casero",
-    description: "Construí un servidor con una PC portátil antigua para desplegar mis proyectos web utilizando Docker y Cloudflare.",
-    technologies: ["Linux", "Docker", "Cloudflare", "Git", "GitHub"],
-    imageUrl: pageServerImg,
-    githubUrl: "https://github.com/AndrewLicona/server-page.git",
-    demoUrl: "https://andrewlamaquina.my",
-    status: 'production',
+    id: 'servidor-casero',
+    name: 'Servidor Casero',
+    tagline: 'Un portátil viejo convertido en servidor',
+    description:
+      'Reconvertí un Acer Aspire 3 en un servidor con Ubuntu, Docker y un túnel de Cloudflare. Su web lo cuenta con un portátil 3D que se abre con el scroll y muestra sus métricas reales.',
+    highlights: [
+      { title: 'Métricas en vivo', text: 'CPU, memoria y disco cada 3 segundos con FastAPI.' },
+      { title: 'Escena 3D real', text: 'El panel se dibuja dentro de la pantalla del modelo.' },
+      { title: 'Despliegue automático', text: 'Cada push a main publica una versión nueva.' },
+    ],
+    technologies: ['React', 'three.js', 'FastAPI', 'Docker', 'Cloudflare'],
+    image: serverImg,
+    imageAlt: 'Web del servidor casero con un portátil 3D que muestra métricas en su pantalla',
+    video: 'servidor',
+    tint: '#22d3ee',
+    githubUrl: 'https://github.com/AndrewLicona/server-page',
+    demoUrl: 'https://miserverlab.xyz',
   },
   {
-    id: 'proj-2',
-    name: "YouTube Dashboard",
-    description: "Dashboard interactivo para visualizar estadísticas y métricas de mi canal de YouTube en tiempo real.",
-    technologies: ["Python", "Next.js", "YouTube API"],
-    imageUrl: dashboardYoutubeImg,
-    githubUrl: "https://github.com/AndrewLicona/dashboard-youtube.git",
-    demoUrl: "https://dashboard.andrewlamaquina.my/dashboard/UCVrTKrp-wbORYB-gRQ5XoLQ",
-    status: 'production',
+    id: 'shopylink',
+    name: 'ShopyLink',
+    tagline: 'Tu tienda en línea en un solo enlace',
+    description:
+      'Plataforma SaaS para que emprendedores creen su tienda, organicen el catálogo y reciban los pedidos detallados directamente en WhatsApp.',
+    highlights: [
+      { title: 'Pedidos por WhatsApp', text: 'El cliente elige y el negocio recibe el detalle.' },
+      { title: 'Variantes flexibles', text: 'Precio y stock propios por talla o color.' },
+      { title: 'Panel de gestión', text: 'Ventas, pedidos, productos y configuración.' },
+    ],
+    technologies: ['Next.js', 'NestJS', 'TypeScript', 'Prisma', 'PostgreSQL'],
+    image: shopylinkImg,
+    imageAlt: 'Compra en una tienda de ShopyLink: elegir un perfume, agregarlo y revisar el pedido para WhatsApp',
+    video: 'shopylink',
+    tint: '#fb923c',
+    githubUrl: 'https://github.com/AndrewLicona/ShopyLink',
+    demoUrl: 'https://shopylinks.shop/j-s-a-perfumeria',
   },
   {
-    id: 'proj-3',
-    name: "Tienda Virtual",
-    description: "E-commerce completo con catálogo de productos, carrito de compras, gestión de pedidos y panel de administración.",
-    technologies: ["Next.js", "NestJS", "TypeScript", "Prisma", "PostgreSQL"],
-    imageUrl: tiendaVirtualImg,
-    githubUrl: "https://github.com/AndrewLicona/ShopyLink.git",
-    demoUrl: "https://shopylink.andrewlamaquina.my",
-    status: 'production',
+    id: 'niddoflow',
+    name: 'NiddoFlow',
+    tagline: 'Finanzas personales y familiares en orden',
+    description:
+      'Aplicación para registrar ingresos, gastos, presupuestos y deudas en familia. Analiza los movimientos y los convierte en avisos y consejos útiles.',
+    highlights: [
+      { title: 'Centro de inteligencia', text: 'Detecta hábitos, gastos recurrentes y excesos.' },
+      { title: '7 tipos de gráficos', text: 'Tendencias, distribución y flujo de caja.' },
+      { title: 'Reportes', text: 'Exporta a PDF y descarga el historial en CSV.' },
+    ],
+    technologies: ['Next.js', 'FastAPI', 'Supabase', 'Prisma', 'PWA'],
+    image: niddoflowImg,
+    imageAlt: 'Página de NiddoFlow con sus funciones de control de gastos, uso familiar y presupuestos',
+    video: 'niddoflow',
+    tint: '#818cf8',
+    githubUrl: 'https://github.com/AndrewLicona/NiddoFlow',
+    demoUrl: 'https://niddoflow.miserverlab.xyz',
   },
   {
-    id: 'proj-4',
-    name: "Control de Gastos",
-    description: "Aplicación web para gestionar finanzas personales: registrar ingresos, gastos, y visualizar estadísticas financieras.",
-    technologies: ["Next.js", "Supabase", "TypeScript", "Tailwind"],
-    imageUrl: controlGastosImg,
-    githubUrl: "https://github.com/AndrewLicona/NiddoFlow.git",
-    demoUrl: "https://niddoflow.andrewlamaquina.my",
-    status: 'production',
+    id: 'youtube-dashboard',
+    name: 'YouTube Dashboard',
+    tagline: 'Las métricas de un canal, claras y compartibles',
+    description:
+      'Panel de analíticas que nació para mi propio canal. Reúne vistas, likes, suscriptores y los videos con mejor rendimiento, con filtros por periodo.',
+    highlights: [
+      { title: 'Varios canales', text: 'Cada creador conecta el suyo con Google.' },
+      { title: 'Enlace público', text: 'Cada canal tiene un panel para compartir.' },
+      { title: 'Tokens cifrados', text: 'Las credenciales OAuth se guardan con Fernet.' },
+    ],
+    technologies: ['React', 'TypeScript', 'FastAPI', 'YouTube API', 'Docker'],
+    image: youtubeImg,
+    imageAlt: 'Panel de YouTube con vistas totales, gráfico de rendimiento y videos destacados',
+    tint: '#22c55e',
+    githubUrl: 'https://github.com/AndrewLicona/dashboard-youtube',
+    demoUrl: null,
   },
 ];
-
