@@ -10,7 +10,7 @@ const timeline = [...experiences].sort(
   <div class="mx-auto w-full max-w-6xl">
     <h2 id="experiencia-titulo" class="mb-4 text-center text-3xl font-extrabold md:text-5xl">Trayectoria profesional</h2>
     <p id="experiencia-ayuda" class="mb-6 text-center text-sm text-text-muted">Desplázate hacia los lados para ver la trayectoria completa.</p>
-    <div class="timeline-scroll overflow-x-auto snap-x snap-proximity rounded-lg" role="region" aria-labelledby="experiencia-titulo" aria-describedby="experiencia-ayuda" tabindex="0">
+    <div class="timeline-scroll fade-edges overflow-x-auto snap-x snap-proximity rounded-lg" role="region" aria-labelledby="experiencia-titulo" aria-describedby="experiencia-ayuda" tabindex="0">
     <div class="timeline-track">
     {[false, true].map((duplicate) => (
     <ol class:list={["flex w-max px-3 py-5", { "timeline-copy": duplicate }]} role="list" aria-hidden={duplicate ? "true" : undefined}>
@@ -39,6 +39,16 @@ const timeline = [...experiences].sort(
 
 <style>
   .timeline-copy { display: none; }
+  /* Tablet: sin bucle, se deja margen para que los extremos no queden desvanecidos */
+  @media (min-width: 768px) {
+    .timeline-scroll { --fade: 3rem; scroll-padding-inline: 3rem; }
+    .timeline-track > ol { padding-inline: 3rem; }
+  }
+  /* Escritorio: las cuatro tarjetas caben, no hace falta desvanecer */
+  @media (min-width: 1216px) {
+    .timeline-scroll { -webkit-mask-image: none; mask-image: none; }
+    .timeline-track > ol { padding-inline: 0.75rem; }
+  }
   @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
     .timeline-track { display: flex; width: max-content; animation: timeline-loop 42s linear infinite; }
     .timeline-copy { display: flex; }
