@@ -18,7 +18,7 @@ const hasMultiple = certifications.length > 1;
       </p>
     </div>
 
-    <div class="cert-window mx-auto max-w-6xl p-4">
+    <div class:list={["cert-window mx-auto max-w-6xl py-4", { "fade-edges": hasMultiple }]}>
       <div class:list={["cert-track", { "cert-loop": hasMultiple }]}>
         {(hasMultiple ? [0, 1, 2, 3] : [0]).map((copy) => (
           <div class:list={["cert-row", { "cert-copy": copy > 0 }]} aria-hidden={copy > 0 ? "true" : undefined}>

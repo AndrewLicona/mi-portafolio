@@ -209,6 +209,13 @@
   html { scroll-behavior: auto; }
 }
 
+/* Los carruseles se desvanecen en los bordes en vez de cortarse */
+.fade-edges {
+  --fade: clamp(2rem, 12vw, 10rem);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+
 /* Los carruseles se detienen fuera de pantalla y mientras se desliza el dedo:
    animar sin parar le quita fluidez e impulso al scroll en móvil */
 section:not([data-active]) :is(.skills-track, .cert-loop, .timeline-track),

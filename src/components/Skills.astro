@@ -25,7 +25,7 @@ const tools = [...new Set(skills.flatMap((area) => area.skills).filter((skill) =
     <h2 id="habilidades-titulo" class="mb-3 text-3xl font-extrabold text-accent md:text-5xl">Habilidades</h2>
     <p class="mb-8 text-text-muted">Herramientas y tecnologías con las que construyo.</p>
     <div>
-      <div class="skills-window mt-5">
+      <div class="skills-window fade-edges mt-5">
         <div class="skills-track">
           {[false, true].map((duplicate) => (
             <ul class:list={["skills-row", { "skills-copy": duplicate }]} aria-hidden={duplicate ? "true" : undefined} role="list">
