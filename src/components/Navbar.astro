@@ -35,14 +35,3 @@ import { navLinks } from '../data/navLinks.js';
     </nav>
   </div>
 </header>
-
-<script>
-  const header = document.getElementById('main-header');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 20) {
-      header?.classList.add('py-2');
-    } else {
-      header?.classList.remove('py-2');
-    }
-  });
-</script>

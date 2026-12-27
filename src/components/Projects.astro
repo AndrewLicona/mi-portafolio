@@ -1,172 +1,161 @@
 ---
-import { projects } from "../data/projects.js";
 import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
+import { projects } from "../data/projects";
+
+const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
-<section
-  id="proyectos"
-  class="bg-gradient-linear min-h-screen h-auto flex flex-col justify-center px-4 md:px-8 py-20 relative overflow-visible snap-start"
->
-  <div class="max-w-7xl mx-auto w-full py-10">
-    <div class="text-center mb-8">
-      <h2 class="text-3xl md:text-5xl font-extrabold mb-2 text-accent tracking-tight">
-        Proyectos Destacados
-      </h2>
-      <p class="text-text-muted max-w-xl mx-auto text-sm md:text-base">
-        Explora mis proyectos y abre el código o la demo.
-      </p>
-    </div>
-
-    <!-- Carrusel Container -->
-    <div class="relative max-w-6xl mx-auto">
-      <!-- Carrusel -->
-      <div
-        id="projects-carousel"
-        role="region" aria-label="Proyectos destacados" tabindex="0"
-        class="projects-window py-4 pb-7"
+<div id="proyectos">
+  {projects.map((project, index) => {
+    // Proporción de la captura, con un tope para que las más altas no desborden
+    const ratio = project.video ? 16 / 9 : Math.max(project.image.width / project.image.height, 1.6);
+    return (
+      <section
+        id={project.id}
+        aria-labelledby={`${project.id}-titulo`}
+        class="project overflow-hidden px-4 pt-24 pb-4 md:px-8"
+        style={`--tint: ${project.tint}`}
       >
-        {
-          <div class="projects-track">{[false, true].map((duplicate) => (
-            <div class:list={["projects-row", { "projects-copy": duplicate }]} aria-hidden={duplicate ? "true" : undefined}>
-            {projects.map((project, index) => (
-            <article id={duplicate ? undefined : project.id} class="card flex-shrink-0 w-[min(76vw,19rem)] snap-start flex flex-col justify-between p-0 overflow-hidden group">
-              <div>
-                {/* Imagen con overlay */}
-                <div class="relative h-36 overflow-hidden bg-base-dark">
-                  <Image
-                    src={project.imageUrl}
-                    alt={`Imagen del proyecto ${project.name}`}
-                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    loading={index < 2 ? "eager" : "lazy"}
-                    width={500}
-                    height={260}
-                    format="webp"
-                    quality={85}
-                  />
-                  <div class="absolute inset-0 bg-gradient-to-t from-base-dark/90 via-base-dark/30 to-transparent" />
-
-                  {/* Status badge */}
-                  {project.status && (
-                    <span
-                      class={`absolute top-4 right-4 px-3 py-1 text-xs font-semibold rounded-full backdrop-blur-md ${
-                        project.status === "production"
-                          ? "bg-green-500/20 text-green-400 border border-green-500/30"
-                          : "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30"
-                      }`}
-                    >
-                      {project.status === "production" ? "Live" : "Dev"}
-                    </span>
-                  )}
-
-                  <div class="absolute bottom-4 left-4 right-4">
-                    <h3 class="text-lg md:text-xl font-bold text-white drop-shadow-md">
-                      {project.name}
-                    </h3>
-                  </div>
-                </div>
-
-                {/* Contenido */}
-                <div class="p-4">
-                  <p class="text-text-muted text-xs md:text-sm leading-relaxed mb-4 line-clamp-3">
-                    {project.description}
-                  </p>
-
-                  {/* Tecnologías */}
-                  <div class="flex flex-wrap gap-2 mb-2">
-                    {project.technologies.map((tech) => (
-                      <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-accent/10 text-accent border border-accent/20">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+        <div class="mx-auto grid w-full max-w-7xl items-center gap-5 lg:grid-cols-12 lg:gap-14">
+          <div class:list={["project-media lg:col-span-7", { "lg:order-2": index % 2 === 1 }]}>
+            <div class="project-frame overflow-hidden rounded-xl border border-accent/25 bg-base-light md:rounded-2xl">
+              <div class="flex items-center gap-1.5 border-b border-accent/15 px-3 py-2 md:px-4 md:py-2.5" aria-hidden="true">
+                <span class="size-2 rounded-full bg-accent/80 md:size-2.5"></span>
+                <span class="size-2 rounded-full bg-accent/40 md:size-2.5"></span>
+                <span class="size-2 rounded-full bg-accent/20 md:size-2.5"></span>
+                <span class="ml-2 truncate font-mono text-[0.7rem] text-text-muted">
+                  {(project.demoUrl ?? project.githubUrl ?? project.name).replace("https://", "")}
+                </span>
               </div>
-
-              {/* Acciones */}
-              <div class="p-4 pt-0">
-                <div class="flex items-center gap-3 pt-4 border-t border-white/5">
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      tabindex={duplicate ? -1 : undefined}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="flex items-center justify-center gap-2 px-2 py-2 rounded-xl bg-base-dark/60 text-text-base hover:bg-base-dark hover:text-accent transition-all text-xs font-semibold flex-1 border border-white/10"
-                    >
-                      <Icon name="github" class="w-4 h-4" />
-                      <span>Código</span>
-                    </a>
-                  )}
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      tabindex={duplicate ? -1 : undefined}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="demo-btn flex items-center justify-center gap-2 px-2 py-2 rounded-xl transition-all text-xs font-semibold flex-1 shadow-md"
-                    >
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                      </svg>
-                      <span>Ver Demo</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
-            ))}
+              {project.video ? (
+                <video
+                  class="project-video block w-full object-cover object-top"
+                  style={`aspect-ratio: ${ratio}`}
+                  src={project.video.src}
+                  poster={project.video.poster}
+                  aria-label={project.imageAlt}
+                  muted loop playsinline controls preload="none"
+                ></video>
+              ) : (
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  class="block w-full object-cover object-top"
+                  style={`aspect-ratio: ${ratio}`}
+                  widths={[480, 800, 1200]}
+                  sizes="(min-width: 1024px) 58vw, 94vw"
+                  format="webp"
+                  quality={85}
+                />
+              )}
             </div>
-          ))}</div> }
-      </div>
+          </div>
 
-    </div>
-  </div>
-</section>
+          <div class="lg:col-span-5">
+            <p class="mb-1 font-mono text-xs text-accent md:mb-3 md:text-sm">
+              Proyecto {pad(index + 1)} de {pad(projects.length)}
+            </p>
+            <h2 id={`${project.id}-titulo`} class="font-sans text-3xl leading-tight font-extrabold md:text-5xl">{project.name}</h2>
+            <p class="mb-2 font-semibold text-text-strong md:mb-4 md:text-xl">{project.tagline}</p>
+            <p class="mb-3 text-sm leading-relaxed text-text-muted md:mb-5 md:text-base">{project.description}</p>
+
+            <ul class="project-highlights mb-4 space-y-1.5 md:mb-6 md:space-y-2.5" role="list">
+              {project.highlights.map((item) => (
+                <li class="border-l-2 border-accent/60 pl-3 text-[0.8rem] leading-snug text-text-muted md:text-sm">
+                  <strong class="font-semibold text-text-strong">{item.title}.</strong> {item.text}
+                </li>
+              ))}
+            </ul>
+
+            <ul class="mb-4 flex flex-wrap gap-1.5 md:mb-7 md:gap-2" role="list" aria-label="Tecnologías">
+              {project.technologies.map((tech) => (
+                <li class="rounded-md bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent md:px-2.5 md:py-1">{tech}</li>
+              ))}
+            </ul>
+
+            <div class="flex flex-wrap gap-3">
+              {project.demoUrl && (
+                <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" class="project-demo btn px-5 py-2.5 text-sm md:text-base">
+                  Ver demo
+                  <Icon name="external-link" class="size-4" />
+                </a>
+              )}
+              {project.githubUrl && (
+                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline px-5 py-2 text-sm md:text-base">
+                  <Icon name="github" class="size-4" />
+                  Ver código
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+</div>
 
 <style>
-  .projects-window { overflow-x: auto; }
-  .projects-track { display: flex; width: max-content; animation: project-loop 52s linear infinite; }
-  .projects-row { display: flex; gap: 1rem; padding-inline-end: 1rem; }
-  .projects-window:has(:focus-visible), .projects-window:has(article:target) { overflow-x: auto; }
-  .projects-window:has(:focus-visible) .projects-track, .projects-window:has(article:target) .projects-track { animation: none; }
-  .projects-window:has(:focus-visible) .projects-copy, .projects-window:has(article:target) .projects-copy { display: none; }
-  @keyframes project-loop { to { transform: translateX(-50%); } }
-
-  @media (prefers-reduced-motion: reduce) {
-    .projects-window { overflow-x: auto; }
-    .projects-track { animation: none; }
-    .projects-copy { display: none; }
+  .project {
+    --accent-color: var(--tint);
+    background:
+      radial-gradient(60rem 40rem at 15% 45%, color-mix(in srgb, var(--tint) 13%, transparent), transparent 70%),
+      var(--color-base);
   }
-  #projects-carousel { scrollbar-width: none; }
-  #projects-carousel::-webkit-scrollbar { display: none; }
+  .project:nth-child(even) {
+    background:
+      radial-gradient(60rem 40rem at 85% 45%, color-mix(in srgb, var(--tint) 13%, transparent), transparent 70%),
+      var(--color-base);
+  }
+  /* En claro el tono se oscurece para que el texto siga siendo legible */
+  :global(.light-mode) .project { --accent-color: color-mix(in srgb, var(--tint) 50%, black); }
 
-  .demo-btn {
-    background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color) 70%, black));
-    color: #ffffff !important;
+  .project-frame { box-shadow: 0 30px 70px -25px color-mix(in srgb, var(--tint) 45%, black); }
+  :global(.light-mode) .project-frame { box-shadow: 0 25px 60px -30px color-mix(in srgb, var(--tint) 50%, black); }
+
+  .project-demo { background: var(--accent-color); color: #0a0f1a; }
+  :global(.light-mode) .project-demo { color: #fff; }
+  .project-demo:hover { filter: brightness(1.12); transform: translateY(-2px); }
+
+  /* Pantallas anchas pero bajas: la captura se limita por altura */
+  @media (min-width: 1024px) {
+    .project-media { max-width: calc((100dvh - 12rem) * 1.75); width: 100%; margin-inline: auto; }
+  }
+  /* Tablet en vertical: evita que la captura ocupe casi toda la pantalla */
+  @media (max-width: 1023px) {
+    .project-media { max-width: calc(34dvh * 1.9); width: 100%; margin-inline: auto; }
+  }
+  /* Teléfonos bajos: se prioriza captura, explicación y enlaces */
+  @media (max-width: 767px) and (max-height: 740px) {
+    .project-media { max-width: calc(21dvh * 1.9); }
+    .project-highlights { display: none; }
   }
 
-  .demo-btn:hover {
-    filter: brightness(1.1);
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .project-frame {
+        animation: frame-in linear both;
+        animation-timeline: view();
+        animation-range: entry 20% entry 100%;
+      }
+    }
   }
-
-  .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  @keyframes frame-in {
+    from { opacity: 0.2; transform: translateY(3rem) scale(0.94); }
   }
 </style>
 
 <script>
-  const gallery = document.getElementById("projects-carousel");
-
-  gallery?.addEventListener("wheel", (event) => {
-    if (event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-
-    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? gallery.clientWidth : 1;
-    const previous = gallery.scrollLeft;
-    gallery.scrollLeft += event.deltaY * unit;
-    if (gallery.scrollLeft !== previous) event.preventDefault();
-  }, { passive: false });
+  // Los videos solo se cargan y reproducen mientras su sección está en pantalla
+  const videos = document.querySelectorAll<HTMLVideoElement>(".project-video");
+  if (videos.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        const video = target as HTMLVideoElement;
+        if (isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      });
+    }, { threshold: 0.6 });
+    videos.forEach((video) => observer.observe(video));
+  }
 </script>

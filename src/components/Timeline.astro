@@ -1,4 +1,4 @@
-﻿---
+---
 import { experiences } from "../data/experience";
 
 const timeline = [...experiences].sort(
@@ -6,7 +6,7 @@ const timeline = [...experiences].sort(
 );
 ---
 
-<section id="experiencia" aria-labelledby="experiencia-titulo" class="timeline-section bg-gradient-mesh px-4 py-24 md:px-12">
+<section id="experiencia" aria-labelledby="experiencia-titulo" class="timeline-section bg-gradient-mesh px-4 pt-24 pb-6 md:px-12">
   <div class="mx-auto w-full max-w-6xl">
     <h2 id="experiencia-titulo" class="mb-4 text-center text-3xl font-extrabold md:text-5xl">Trayectoria profesional</h2>
     <p id="experiencia-ayuda" class="mb-6 text-center text-sm text-text-muted">Desplázate hacia los lados para ver la trayectoria completa.</p>
@@ -60,5 +60,14 @@ const timeline = [...experiences].sort(
     grid-row: 2;
     align-self: start;
     margin: 1.125rem 0 0;
+  }
+
+  /* Móvil o pantalla baja: todas las tarjetas en una fila, bajo la línea */
+  @media (max-width: 767px), (max-height: 920px) {
+    .timeline-item { grid-template-rows: auto; padding-top: 2.25rem; }
+    .timeline-item > span { top: 0.75rem; }
+    .timeline-item::before { top: 0.75rem; }
+    .timeline-item .timeline-card,
+    .timeline-item:nth-child(even) .timeline-card { grid-row: 1; align-self: stretch; margin: 0; }
   }
 </style>
