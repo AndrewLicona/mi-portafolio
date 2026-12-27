@@ -32,8 +32,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
                 <video
                   class="project-video block w-full object-cover object-top"
                   style={`aspect-ratio: ${ratio}`}
-                  src={`/videos/${project.video}.mp4`}
-                  poster={`/videos/${project.video}.webp`}
+                  src={project.video.src}
+                  poster={project.video.poster}
                   aria-label={project.imageAlt}
                   muted loop playsinline controls preload="none"
                 ></video>

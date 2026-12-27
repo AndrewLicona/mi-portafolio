@@ -16,17 +16,18 @@ interface Project {
   image: ImageMetadata;
   imageAlt: string;
   /**
-   * Video opcional en 16:9: nombre del archivo en public/videos/, sin extensión.
-   * Necesita <nombre>.mp4 y su portada <nombre>.webp. Si existe, reemplaza a la
-   * captura y se reproduce solo al ver la sección.
+   * Video opcional en 16:9, alojado en Cloudinary (carpeta "portafolio").
+   * Si existe, reemplaza a la captura y se reproduce solo al ver la sección.
    */
-  video?: string;
+  video?: { src: string; poster: string };
   /** Color propio de la sección */
   tint: string;
   githubUrl: string | null;
   /** null = sin demo pública: no se muestra el botón */
   demoUrl: string | null;
 }
+
+const CLOUDINARY = 'https://res.cloudinary.com/dfxeccqh2';
 
 export const projects: Project[] = [
   {
@@ -43,7 +44,10 @@ export const projects: Project[] = [
     technologies: ['React', 'three.js', 'FastAPI', 'Docker', 'Cloudflare'],
     image: serverImg,
     imageAlt: 'Web del servidor casero con un portátil 3D que muestra métricas en su pantalla',
-    video: 'servidor',
+    video: {
+      src: `${CLOUDINARY}/video/upload/v1798403844/portafolio/servidor.mp4`,
+      poster: `${CLOUDINARY}/image/upload/v1798403842/portafolio/servidor-portada.webp`,
+    },
     tint: '#22d3ee',
     githubUrl: 'https://github.com/AndrewLicona/server-page',
     demoUrl: 'https://miserverlab.xyz',
@@ -62,7 +66,10 @@ export const projects: Project[] = [
     technologies: ['Next.js', 'NestJS', 'TypeScript', 'Prisma', 'PostgreSQL'],
     image: shopylinkImg,
     imageAlt: 'Compra en una tienda de ShopyLink: elegir un perfume, agregarlo y revisar el pedido para WhatsApp',
-    video: 'shopylink',
+    video: {
+      src: `${CLOUDINARY}/video/upload/v1798403844/portafolio/shopylink.mp4`,
+      poster: `${CLOUDINARY}/image/upload/v1798403842/portafolio/shopylink-portada.webp`,
+    },
     tint: '#fb923c',
     githubUrl: 'https://github.com/AndrewLicona/ShopyLink',
     demoUrl: 'https://shopylinks.shop/j-s-a-perfumeria',
@@ -81,7 +88,10 @@ export const projects: Project[] = [
     technologies: ['Next.js', 'FastAPI', 'Supabase', 'Prisma', 'PWA'],
     image: niddoflowImg,
     imageAlt: 'Página de NiddoFlow con sus funciones de control de gastos, uso familiar y presupuestos',
-    video: 'niddoflow',
+    video: {
+      src: `${CLOUDINARY}/video/upload/v1798403845/portafolio/niddoflow.mp4`,
+      poster: `${CLOUDINARY}/image/upload/v1798403842/portafolio/niddoflow-portada.webp`,
+    },
     tint: '#818cf8',
     githubUrl: 'https://github.com/AndrewLicona/NiddoFlow',
     demoUrl: 'https://niddoflow.miserverlab.xyz',
