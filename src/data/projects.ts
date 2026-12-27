@@ -87,10 +87,10 @@ export const projects: Project[] = [
     ],
     technologies: ['Next.js', 'FastAPI', 'Supabase', 'Prisma', 'PWA'],
     image: niddoflowImg,
-    imageAlt: 'Página de NiddoFlow con sus funciones de control de gastos, uso familiar y presupuestos',
+    imageAlt: 'NiddoFlow en uso: panel familiar, registro de un gasto, gráficos, presupuestos y metas de ahorro',
     video: {
-      src: `${CLOUDINARY}/video/upload/v1798403845/portafolio/niddoflow.mp4`,
-      poster: `${CLOUDINARY}/image/upload/v1798403842/portafolio/niddoflow-portada.webp`,
+      src: `${CLOUDINARY}/video/upload/v1798405416/portafolio/niddoflow-app.mp4`,
+      poster: `${CLOUDINARY}/image/upload/v1798405415/portafolio/niddoflow-app-portada.webp`,
     },
     tint: '#818cf8',
     githubUrl: 'https://github.com/AndrewLicona/NiddoFlow',
